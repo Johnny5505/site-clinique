@@ -1,0 +1,3585 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2f5240">
+<title>Clinique Essimeyong Santé — Réservation</title>
+
+<meta name="description" content="Prenez rendez-vous en ligne à la Clinique Essimeyong Santé de Nanga-Eboko.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --ink:#12312b;
+  --paper:#f6f2ea;
+  --white:#fff;
+  --clay:#c8553d;
+  --leaf:#4f7a5a;
+  --leaf-deep:#2f5240;
+  --sand:#e8dfc8;
+  --gold:#c98f3b;
+  --success:#56a36c;
+  --line:rgba(18,49,43,.13);
+  --shadow:0 14px 40px rgba(18,49,43,.10);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Manrope',sans-serif;
+  background:#ddd8cd;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+
+button,input{
+  font-family:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.phone-frame{
+  width:100%;
+  max-width:430px;
+  min-height:100vh;
+  margin:auto;
+  background:var(--paper);
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 0 70px rgba(0,0,0,.20);
+}
+
+/* =========================
+   SPLASH SCREEN
+========================= */
+
+.splash{
+  position:fixed;
+  inset:0;
+  z-index:5000;
+  background:var(--leaf-deep);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--paper);
+  transition:.7s ease;
+}
+
+.splash.hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.splash-inner{
+  text-align:center;
+  animation:splashIn .8s ease;
+}
+
+.splash-logo{
+  width:70px;
+  height:70px;
+  background:var(--clay);
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:auto;
+  box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+.splash-logo svg{
+  width:35px;
+}
+
+.splash h1{
+  font-family:'Fraunces',serif;
+  font-size:24px;
+  margin-top:20px;
+}
+
+.splash p{
+  opacity:.65;
+  font-size:11px;
+  margin-top:6px;
+}
+
+.splash-loader{
+  width:100px;
+  height:3px;
+  background:rgba(255,255,255,.15);
+  margin:25px auto 0;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.splash-loader span{
+  display:block;
+  height:100%;
+  width:0;
+  background:#f0c88f;
+  animation:loader 1.4s ease forwards;
+}
+
+@keyframes splashIn{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:none}
+}
+
+@keyframes loader{
+  to{width:100%}
+}
+
+/* =========================
+   DEMO
+========================= */
+
+.demo-tag{
+  position:fixed;
+  right:10px;
+  top:10px;
+  z-index:1000;
+  background:var(--ink);
+  color:var(--paper);
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  color:var(--paper);
+  background:
+    radial-gradient(circle at 100% 0%,rgba(200,85,61,.30),transparent 30%),
+    linear-gradient(160deg,#294b3b,#4f7a5a);
+  padding:34px 24px 58px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  width:230px;
+  height:230px;
+  right:-130px;
+  bottom:-120px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:50%;
+}
+
+.hero-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  position:relative;
+  z-index:2;
+}
+
+.clinic-mark{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.cross{
+  width:37px;
+  height:37px;
+  border-radius:11px;
+  background:var(--clay);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.cross svg{
+  width:20px;
+}
+
+.clinic-name{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:15px;
+  line-height:1.05;
+}
+
+.clinic-sub{
+  font-size:9px;
+  opacity:.6;
+  margin-top:4px;
+}
+
+.status-pill{
+  padding:6px 9px;
+  border-radius:20px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  font-size:9px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.status-dot{
+  display:inline-block;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#7ed99a;
+  margin-right:5px;
+  box-shadow:0 0 0 3px rgba(126,217,154,.18);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  margin-top:28px;
+}
+
+.hero h2{
+  font-family:'Fraunces',serif;
+  font-size:28px;
+  line-height:1.18;
+  max-width:320px;
+}
+
+.hero h2 em{
+  color:#f0c88f;
+}
+
+.hero-description{
+  margin-top:10px;
+  max-width:300px;
+  font-size:12px;
+  line-height:1.55;
+  opacity:.78;
+}
+
+.hero-stats{
+  display:flex;
+  gap:8px;
+  margin-top:20px;
+}
+
+.hero-stat{
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;
+  padding:9px 11px;
+}
+
+.hero-stat strong{
+  display:block;
+  font-size:14px;
+}
+
+.hero-stat span{
+  font-size:8px;
+  opacity:.65;
+}
+
+/* =========================
+   QUICK ACTIONS
+========================= */
+
+.quick-actions{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:10px;
+  padding:0 24px;
+  margin-top:-28px;
+  position:relative;
+  z-index:10;
+}
+
+.quick-btn{
+  border:0;
+  border-radius:17px;
+  padding:16px;
+  text-align:left;
+  background:#fff;
+  box-shadow:var(--shadow);
+  color:var(--ink);
+  transition:.2s;
+}
+
+.quick-btn:hover{
+  transform:translateY(-3px);
+}
+
+.quick-btn.primary{
+  color:#fff;
+  background:var(--clay);
+}
+
+.quick-icon{
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--sand);
+  margin-bottom:9px;
+}
+
+.primary .quick-icon{
+  background:rgba(255,255,255,.17);
+}
+
+.quick-icon svg{
+  width:16px;
+}
+
+.quick-btn strong{
+  display:block;
+  font-size:12px;
+}
+
+.quick-btn span{
+  display:block;
+  font-size:9px;
+  opacity:.55;
+  margin-top:3px;
+}
+
+/* =========================
+   EMERGENCY
+========================= */
+
+.emergency{
+  margin:14px 24px 0;
+  padding:11px;
+  border:1px solid rgba(200,85,61,.35);
+  background:#fff;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.emergency-left{
+  display:flex;
+  gap:9px;
+  align-items:center;
+}
+
+.emergency-icon{
+  width:30px;
+  height:30px;
+  border-radius:9px;
+  background:var(--clay);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+
+.emergency strong{
+  display:block;
+  font-size:11px;
+}
+
+.emergency span{
+  font-size:9px;
+  opacity:.55;
+}
+
+.call-btn{
+  border:0;
+  color:#fff;
+  background:var(--clay);
+  border-radius:18px;
+  padding:8px 12px;
+  font-size:10px;
+  font-weight:800;
+}
+
+/* =========================
+   VALUE
+========================= */
+
+.section{
+  padding:32px 24px 0;
+}
+
+.section-eyebrow{
+  color:var(--clay);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  margin-bottom:5px;
+}
+
+.section-title{
+  font-family:'Fraunces',serif;
+  font-size:21px;
+  font-weight:600;
+}
+
+.value-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:16px;
+}
+
+.value-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:13px 10px;
+  text-align:center;
+}
+
+.value-icon{
+  font-size:19px;
+}
+
+.value-card strong{
+  display:block;
+  font-size:10px;
+  margin-top:7px;
+}
+
+.value-card span{
+  display:block;
+  font-size:8px;
+  opacity:.55;
+  line-height:1.35;
+  margin-top:3px;
+}
+
+/* =========================
+   BOOKING
+========================= */
+
+.booking-card{
+  margin-top:16px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:19px;
+  box-shadow:var(--shadow);
+}
+
+.booking-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:16px;
+}
+
+.booking-step-label{
+  font-size:10px;
+  font-weight:800;
+  color:var(--leaf-deep);
+}
+
+.booking-counter{
+  font-size:9px;
+  opacity:.5;
+}
+
+.progress{
+  height:5px;
+  background:var(--sand);
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+
+.progress-bar{
+  height:100%;
+  width:25%;
+  background:var(--clay);
+  border-radius:20px;
+  transition:.35s;
+}
+
+.booking-step{
+  display:none;
+  animation:stepIn .35s ease;
+}
+
+.booking-step.active{
+  display:block;
+}
+
+@keyframes stepIn{
+  from{opacity:0;transform:translateX(10px)}
+  to{opacity:1;transform:none}
+}
+
+.step-title{
+  font-family:'Fraunces',serif;
+  font-size:18px;
+}
+
+.step-subtitle{
+  font-size:10px;
+  opacity:.55;
+  margin-top:4px;
+  margin-bottom:15px;
+}
+
+.service-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.service{
+  padding:13px 8px;
+  border:1.5px solid var(--line);
+  border-radius:13px;
+  background:var(--paper);
+  font-size:10.5px;
+  font-weight:700;
+  text-align:center;
+  transition:.18s;
+}
+
+.service:hover{
+  transform:translateY(-2px);
+}
+
+.service.active{
+  color:#fff;
+  background:var(--leaf-deep);
+  border-color:var(--leaf-deep);
+}
+
+.doctor-card{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  background:var(--sand);
+  padding:12px;
+  border-radius:14px;
+  margin-bottom:13px;
+}
+
+.doctor-avatar{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:linear-gradient(145deg,#d6c5a0,#6d9276);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Fraunces',serif;
+  font-weight:700;
+  color:var(--leaf-deep);
+}
+
+.doctor-card strong{
+  display:block;
+  font-size:11px;
+}
+
+.doctor-card span{
+  font-size:9px;
+  opacity:.6;
+}
+
+.day-scroll{
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding-bottom:5px;
+}
+
+.day{
+  min-width:54px;
+  border:1.5px solid var(--line);
+  background:#fff;
+  border-radius:13px;
+  padding:10px 5px;
+  text-align:center;
+  transition:.18s;
+}
+
+.day.active{
+  background:var(--clay);
+  color:#fff;
+  border-color:var(--clay);
+}
+
+.day small{
+  display:block;
+  font-size:8px;
+  text-transform:uppercase;
+  font-weight:800;
+  opacity:.55;
+}
+
+.day strong{
+  display:block;
+  font-size:15px;
+  margin-top:2px;
+}
+
+.time-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.time{
+  border:1.5px solid var(--line);
+  background:#fff;
+  border-radius:11px;
+  padding:11px 0;
+  font-size:11px;
+  font-weight:800;
+}
+
+.time.active{
+  background:var(--gold);
+  color:#fff;
+  border-color:var(--gold);
+}
+
+.time.taken{
+  opacity:.25;
+  text-decoration:line-through;
+}
+
+.form-field{
+  margin-bottom:10px;
+}
+
+.form-field label{
+  display:block;
+  font-size:9px;
+  font-weight:800;
+  margin-bottom:5px;
+  opacity:.55;
+  text-transform:uppercase;
+}
+
+.form-field input{
+  width:100%;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  background:var(--paper);
+  color:var(--ink);
+  padding:12px;
+  outline:none;
+  font-size:12px;
+}
+
+.form-field input:focus{
+  border-color:var(--leaf);
+}
+
+.form-error{
+  display:none;
+  font-size:9px;
+  color:var(--clay);
+  margin-top:4px;
+}
+
+.form-field.error input{
+  border-color:var(--clay);
+}
+
+.form-field.error .form-error{
+  display:block;
+}
+
+.step-actions{
+  display:flex;
+  gap:8px;
+  margin-top:17px;
+}
+
+.next-btn,
+.back-btn{
+  border:0;
+  border-radius:13px;
+  padding:13px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.next-btn{
+  flex:1;
+  background:var(--ink);
+  color:#fff;
+}
+
+.back-btn{
+  width:80px;
+  background:var(--sand);
+  color:var(--ink);
+}
+
+.booking-note{
+  margin-top:12px;
+  background:var(--sand);
+  border-radius:11px;
+  padding:10px;
+  font-size:9px;
+  line-height:1.4;
+  color:var(--leaf-deep);
+}
+
+/* =========================
+   LIVE AVAILABILITY
+========================= */
+
+.live-box{
+  margin-top:14px;
+  background:var(--leaf-deep);
+  color:#fff;
+  padding:14px;
+  border-radius:15px;
+}
+
+.live-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.live-status{
+  font-size:9px;
+  font-weight:800;
+}
+
+.live-status i{
+  display:inline-block;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#7ed99a;
+  margin-right:5px;
+  animation:blink 1.4s infinite;
+}
+
+@keyframes blink{
+  50%{opacity:.25}
+}
+
+.live-count{
+  font-size:9px;
+  opacity:.6;
+}
+
+.live-text{
+  font-family:'Fraunces',serif;
+  font-size:17px;
+  margin-top:7px;
+}
+
+.live-progress{
+  height:4px;
+  background:rgba(255,255,255,.12);
+  margin-top:10px;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.live-progress span{
+  display:block;
+  width:72%;
+  height:100%;
+  background:#f0c88f;
+}
+
+/* =========================
+   CONFIRMATION
+========================= */
+
+.confirmation{
+  display:none;
+  margin-top:15px;
+  background:linear-gradient(145deg,#fff,#f5f0e5);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:18px;
+  text-align:center;
+}
+
+.confirmation.show{
+  display:block;
+  animation:confirmationIn .5s ease;
+}
+
+@keyframes confirmationIn{
+  from{opacity:0;transform:scale(.96)}
+  to{opacity:1;transform:none}
+}
+
+.success-circle{
+  width:52px;
+  height:52px;
+  margin:auto;
+  border-radius:50%;
+  background:#7ed99a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.success-circle svg{
+  width:25px;
+}
+
+.confirmation h3{
+  font-family:'Fraunces',serif;
+  font-size:20px;
+  margin-top:12px;
+}
+
+.confirmation p{
+  font-size:9px;
+  opacity:.55;
+  margin-top:4px;
+}
+
+.confirm-details{
+  text-align:left;
+  background:#fff;
+  border-radius:15px;
+  padding:12px;
+  margin-top:14px;
+}
+
+.confirm-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:7px 0;
+  border-bottom:1px solid var(--line);
+  font-size:9.5px;
+}
+
+.confirm-row:last-child{
+  border-bottom:0;
+}
+
+.confirm-row span{
+  opacity:.5;
+}
+
+.confirm-row strong{
+  text-align:right;
+}
+
+.confirm-buttons{
+  display:grid;
+  gap:8px;
+  margin-top:12px;
+}
+
+.confirm-wa{
+  border:0;
+  border-radius:13px;
+  padding:12px;
+  background:#25D366;
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+}
+
+.confirm-calendar{
+  border:1px solid var(--leaf);
+  border-radius:13px;
+  padding:11px;
+  background:#fff;
+  color:var(--leaf-deep);
+  font-size:10px;
+  font-weight:800;
+}
+
+/* =========================
+   PATIENT SPACE
+========================= */
+
+.patient{
+  margin-top:16px;
+  background:var(--ink);
+  color:#fff;
+  border-radius:20px;
+  padding:18px;
+  position:relative;
+  overflow:hidden;
+}
+
+.patient::after{
+  content:"";
+  position:absolute;
+  width:130px;
+  height:130px;
+  right:-50px;
+  top:-50px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:50%;
+}
+
+.patient-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.patient-avatar{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#d8c7a2;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+}
+
+.patient h3{
+  font-family:'Fraunces',serif;
+  font-size:18px;
+}
+
+.patient p{
+  font-size:9px;
+  opacity:.55;
+  margin-top:2px;
+}
+
+.patient-appointment{
+  margin-top:14px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.08);
+  padding:12px;
+  border-radius:13px;
+}
+
+.patient-appointment small{
+  font-size:8px;
+  opacity:.5;
+}
+
+.patient-appointment strong{
+  display:block;
+  font-size:12px;
+  margin-top:4px;
+}
+
+.patient-appointment span{
+  display:block;
+  font-size:9px;
+  opacity:.6;
+  margin-top:3px;
+}
+
+.patient-buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+  margin-top:9px;
+}
+
+.patient-btn{
+  border:0;
+  padding:9px;
+  border-radius:10px;
+  background:#fff;
+  color:var(--ink);
+  font-size:9px;
+  font-weight:800;
+}
+
+/* =========================
+   TEAM
+========================= */
+
+.team-scroll{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  margin-top:15px;
+  padding-bottom:4px;
+}
+
+.team-card{
+  min-width:130px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:12px;
+}
+
+.team-avatar{
+  height:105px;
+  border-radius:12px;
+  background:linear-gradient(145deg,var(--sand),#709078);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Fraunces',serif;
+  font-size:25px;
+  font-weight:700;
+  color:var(--leaf-deep);
+  margin-bottom:9px;
+}
+
+.team-name{
+  font-size:11px;
+  font-weight:800;
+}
+
+.team-role{
+  font-size:8.5px;
+  opacity:.55;
+  margin-top:3px;
+}
+
+/* =========================
+   FAQ
+========================= */
+
+.chat{
+  margin-top:15px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:19px;
+  padding:15px;
+}
+
+.chat-bubble{
+  max-width:84%;
+  padding:10px 12px;
+  border-radius:15px;
+  font-size:10px;
+  line-height:1.45;
+  margin-bottom:8px;
+}
+
+.bot{
+  background:var(--sand);
+  border-bottom-left-radius:4px;
+}
+
+.user{
+  margin-left:auto;
+  background:var(--leaf-deep);
+  color:#fff;
+  border-bottom-right-radius:4px;
+}
+
+.chat-suggestions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.chat-suggestion{
+  border:1px solid var(--leaf);
+  background:#fff;
+  color:var(--leaf-deep);
+  border-radius:20px;
+  padding:7px 9px;
+  font-size:8.5px;
+  font-weight:800;
+}
+
+/* =========================
+   TIPS
+========================= */
+
+.tips-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:15px;
+}
+
+.tip{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:13px;
+}
+
+.tip-icon{
+  font-size:18px;
+}
+
+.tip strong{
+  display:block;
+  font-size:10px;
+  margin-top:7px;
+}
+
+.tip span{
+  display:block;
+  font-size:8.5px;
+  line-height:1.4;
+  opacity:.58;
+  margin-top:4px;
+}
+
+/* =========================
+   SCREENING
+========================= */
+
+.screening{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:15px;
+}
+
+.screen-row{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.screen-icon{
+  width:35px;
+  height:35px;
+  border-radius:10px;
+  background:var(--sand);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  flex-shrink:0;
+}
+
+.screen-row strong{
+  display:block;
+  font-size:10px;
+}
+
+.screen-row span{
+  display:block;
+  font-size:8.5px;
+  opacity:.55;
+  margin-top:3px;
+}
+
+/* =========================
+   PRICES
+========================= */
+
+.prices{
+  margin-top:15px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+}
+
+.price{
+  display:flex;
+  justify-content:space-between;
+  padding:11px 14px;
+  border-bottom:1px solid var(--line);
+  font-size:9.5px;
+}
+
+.price:last-child{
+  border-bottom:0;
+}
+
+.price strong{
+  color:var(--leaf-deep);
+}
+
+/* =========================
+   INFO
+========================= */
+
+.info{
+  margin-top:15px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.info-row{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.info-icon{
+  width:35px;
+  height:35px;
+  background:var(--sand);
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+
+.info-row strong{
+  display:block;
+  font-size:10px;
+}
+
+.info-row span{
+  display:block;
+  font-size:8.5px;
+  opacity:.55;
+  margin-top:2px;
+}
+
+.maps{
+  display:block;
+  text-decoration:none;
+  text-align:center;
+  background:#fff;
+  border:1.5px solid var(--leaf);
+  color:var(--leaf-deep);
+  border-radius:12px;
+  padding:11px;
+  font-size:10px;
+  font-weight:800;
+}
+
+/* =========================
+   SHARE
+========================= */
+
+.share-btn{
+  width:100%;
+  margin-top:12px;
+  border:0;
+  background:var(--clay);
+  color:#fff;
+  padding:12px;
+  border-radius:13px;
+  font-size:10px;
+  font-weight:800;
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:25px;
+  width:calc(100% - 40px);
+  max-width:390px;
+  transform:translate(-50%,150%);
+  background:var(--ink);
+  color:#fff;
+  padding:13px 15px;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  z-index:3000;
+  box-shadow:0 15px 35px rgba(0,0,0,.25);
+  transition:.4s cubic-bezier(.34,1.56,.64,1);
+  font-size:10px;
+}
+
+.toast.show{
+  transform:translate(-50%,0);
+}
+
+.toast-icon{
+  width:25px;
+  height:25px;
+  background:#7ed99a;
+  color:var(--ink);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+
+/* =========================
+   NOTIFICATION
+========================= */
+
+.notification{
+  position:fixed;
+  top:18px;
+  left:50%;
+  width:calc(100% - 40px);
+  max-width:390px;
+  transform:translate(-50%,-150%);
+  background:#fff;
+  border-radius:17px;
+  padding:13px;
+  z-index:4000;
+  box-shadow:0 15px 45px rgba(0,0,0,.18);
+  display:flex;
+  gap:10px;
+  transition:.5s cubic-bezier(.34,1.56,.64,1);
+}
+
+.notification.show{
+  transform:translate(-50%,0);
+}
+
+.notification-icon{
+  width:34px;
+  height:34px;
+  background:var(--sand);
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.notification strong{
+  display:block;
+  font-size:10px;
+}
+
+.notification span{
+  display:block;
+  font-size:9px;
+  opacity:.55;
+  margin-top:3px;
+  line-height:1.35;
+}
+
+/* =========================
+   STICKY
+========================= */
+
+.sticky{
+  position:fixed;
+  left:50%;
+  bottom:0;
+  width:100%;
+  max-width:430px;
+  transform:translate(-50%,120%);
+  background:#fff;
+  padding:10px 18px;
+  border-top:1px solid var(--line);
+  box-shadow:0 -10px 25px rgba(18,49,43,.08);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:500;
+  transition:.3s;
+}
+
+.sticky.show{
+  transform:translate(-50%,0);
+}
+
+.sticky-text{
+  font-size:9.5px;
+  font-weight:800;
+}
+
+.sticky-text span{
+  display:block;
+  font-size:8px;
+  opacity:.5;
+  font-weight:500;
+  margin-top:2px;
+}
+
+.sticky button{
+  border:0;
+  background:var(--clay);
+  color:#fff;
+  border-radius:20px;
+  padding:9px 16px;
+  font-size:9.5px;
+  font-weight:800;
+}
+
+/* =========================
+   WHATSAPP
+========================= */
+
+.whatsapp{
+  position:fixed;
+  right:20px;
+  bottom:75px;
+  width:53px;
+  height:53px;
+  border-radius:50%;
+  background:#25D366;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 9px 25px rgba(37,211,102,.4);
+  z-index:450;
+  animation:waPulse 2.5s infinite;
+}
+
+.whatsapp svg{
+  width:25px;
+}
+
+@keyframes waPulse{
+  50%{
+    box-shadow:0 9px 25px rgba(37,211,102,.4),0 0 0 8px rgba(37,211,102,.10);
+  }
+}
+
+/* =========================
+   REVEAL
+========================= */
+
+.reveal{
+  opacity:0;
+  transform:translateY(20px);
+  transition:.6s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:none;
+}
+
+footer{
+  padding:40px 24px 110px;
+  text-align:center;
+}
+
+footer strong{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:12px;
+  opacity:.6;
+}
+
+footer p{
+  font-size:8px;
+  opacity:.4;
+  margin-top:5px;
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     SPLASH
+========================= -->
+
+<div class="splash" id="splash">
+  <div class="splash-inner">
+    <div class="splash-logo">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 4V20M4 12H20"
+              stroke="#f6f2ea"
+              stroke-width="2.6"
+              stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1>Clinique Essimeyong</h1>
+    <p>Votre santé, notre priorité.</p>
+    <div class="splash-loader"><span></span></div>
+  </div>
+</div>
+
+<div class="demo-tag">Démo interactive</div>
+
+<div class="phone-frame">
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+  <div class="hero-top">
+
+    <div class="clinic-mark">
+      <div class="cross">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 4V20M4 12H20"
+                stroke="#f6f2ea"
+                stroke-width="2.6"
+                stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div>
+        <div class="clinic-name">
+          Clinique<br>Essimeyong Santé
+        </div>
+        <div class="clinic-sub">
+          Nanga-Eboko · Cameroun
+        </div>
+      </div>
+    </div>
+
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      Ouvert
+    </div>
+
+  </div>
+
+  <div class="hero-content">
+
+    <h2>
+      Votre rendez-vous médical,
+      <em>simple et rapide.</em>
+    </h2>
+
+    <p class="hero-description">
+      Consultez un professionnel de santé et choisissez votre créneau
+      en quelques secondes, directement depuis votre téléphone.
+    </p>
+
+    <div class="hero-stats">
+
+      <div class="hero-stat">
+        <strong>30s</strong>
+        <span>pour réserver</span>
+      </div>
+
+      <div class="hero-stat">
+        <strong>7j/7</strong>
+        <span>assistant disponible</span>
+      </div>
+
+      <div class="hero-stat">
+        <strong>100%</strong>
+        <span>confidentiel</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     QUICK ACTIONS
+========================= -->
+
+<div class="quick-actions">
+
+  <button class="quick-btn primary"
+          onclick="goToBooking()">
+
+    <div class="quick-icon">
+      📅
+    </div>
+
+    <strong>Prendre rendez-vous</strong>
+    <span>Créneaux disponibles</span>
+
+  </button>
+
+  <button class="quick-btn"
+          onclick="goToSection('assistant')">
+
+    <div class="quick-icon">
+      💬
+    </div>
+
+    <strong>Assistant</strong>
+    <span>Une question ?</span>
+
+  </button>
+
+</div>
+
+<!-- =========================
+     URGENCE
+========================= -->
+
+<div class="emergency">
+
+  <div class="emergency-left">
+
+    <div class="emergency-icon">
+      ⚠️
+    </div>
+
+    <div>
+      <strong>Urgence médicale ?</strong>
+      <span>Appelez directement la clinique</span>
+    </div>
+
+  </div>
+
+  <a class="call-btn"
+     href="tel:+237600000000">
+    Appeler
+  </a>
+
+</div>
+
+<!-- =========================
+     VALEUR
+========================= -->
+
+<section class="section reveal">
+
+  <div class="section-eyebrow">
+    Une expérience plus simple
+  </div>
+
+  <div class="section-title">
+    Tout ce qu'il vous faut
+  </div>
+
+  <div class="value-grid">
+
+    <div class="value-card">
+      <div class="value-icon">⚡</div>
+      <strong>Rapide</strong>
+      <span>Réservez sans attendre au téléphone.</span>
+    </div>
+
+    <div class="value-card">
+      <div class="value-icon">🔒</div>
+      <strong>Confidentiel</strong>
+      <span>Vos informations restent privées.</span>
+    </div>
+
+    <div class="value-card">
+      <div class="value-icon">💬</div>
+      <strong>WhatsApp</strong>
+      <span>Confirmation simple et pratique.</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     DISPONIBILITÉ
+========================= -->
+
+<section class="section reveal">
+
+  <div class="live-box">
+
+    <div class="live-top">
+
+      <div class="live-status">
+        <i></i>
+        DISPONIBILITÉ EN DIRECT
+      </div>
+
+      <div class="live-count">
+        Démo
+      </div>
+
+    </div>
+
+    <div class="live-text">
+      Plusieurs créneaux disponibles aujourd'hui
+    </div>
+
+    <div class="live-progress">
+      <span></span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     BOOKING
+========================= -->
+
+<section class="section reveal"
+         id="booking">
+
+  <div class="section-eyebrow">
+    Réservation
+  </div>
+
+  <div class="section-title">
+    Votre rendez-vous en 4 étapes
+  </div>
+
+  <div class="booking-card">
+
+    <div class="booking-header">
+
+      <div class="booking-step-label"
+           id="bookingStepLabel">
+        Étape 1 · Service
+      </div>
+
+      <div class="booking-counter"
+           id="bookingCounter">
+        1 / 4
+      </div>
+
+    </div>
+
+    <div class="progress">
+      <div class="progress-bar"
+           id="progressBar"></div>
+    </div>
+
+    <!-- STEP 1 -->
+
+    <div class="booking-step active"
+         id="step1">
+
+      <div class="step-title">
+        Quel service recherchez-vous ?
+      </div>
+
+      <div class="step-subtitle">
+        Choisissez le type de consultation.
+      </div>
+
+      <div class="service-grid">
+
+        <button class="service active"
+                data-service="Consultation générale">
+          🩺<br>Consultation générale
+        </button>
+
+        <button class="service"
+                data-service="Gynécologie">
+          👩‍⚕️<br>Gynécologie
+        </button>
+
+        <button class="service"
+                data-service="Pédiatrie">
+          👶<br>Pédiatrie
+        </button>
+
+        <button class="service"
+                data-service="Laboratoire">
+          🧪<br>Laboratoire
+        </button>
+
+      </div>
+
+      <div class="booking-note">
+        💡 Le médecin disponible est automatiquement proposé
+        selon le service choisi.
+      </div>
+
+      <div class="step-actions">
+
+        <button class="next-btn"
+                onclick="nextStep()">
+          Continuer →
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- STEP 2 -->
+
+    <div class="booking-step"
+         id="step2">
+
+      <div class="step-title">
+        Choisissez votre jour
+      </div>
+
+      <div class="step-subtitle">
+        Les jours proposés dépendent du service.
+      </div>
+
+      <div class="doctor-card">
+
+        <div class="doctor-avatar"
+             id="doctorAvatar">
+          DM
+        </div>
+
+        <div>
+          <strong id="doctorName">
+            Dr. Mbarga
+          </strong>
+
+          <span id="doctorRole">
+            Médecin généraliste
+          </span>
+        </div>
+
+      </div>
+
+      <div class="day-scroll"
+           id="dayScroll">
+      </div>
+
+      <div class="step-actions">
+
+        <button class="back-btn"
+                onclick="previousStep()">
+          ← Retour
+        </button>
+
+        <button class="next-btn"
+                onclick="nextStep()">
+          Continuer →
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- STEP 3 -->
+
+    <div class="booking-step"
+         id="step3">
+
+      <div class="step-title">
+        Quelle heure vous convient ?
+      </div>
+
+      <div class="step-subtitle">
+        Les créneaux barrés sont déjà réservés.
+      </div>
+
+      <div class="time-grid">
+
+        <button class="time">
+          08h00
+        </button>
+
+        <button class="time taken">
+          09h00
+        </button>
+
+        <button class="time active">
+          10h30
+        </button>
+
+        <button class="time">
+          13h00
+        </button>
+
+        <button class="time taken">
+          14h00
+        </button>
+
+        <button class="time">
+          16h30
+        </button>
+
+      </div>
+
+      <div class="booking-note">
+        🟢 <strong id="selectedDayText">
+          Jeudi
+        </strong>
+        · Créneau sélectionné :
+        <strong id="selectedTimeText">
+          10h30
+        </strong>
+      </div>
+
+      <div class="step-actions">
+
+        <button class="back-btn"
+                onclick="previousStep()">
+          ← Retour
+        </button>
+
+        <button class="next-btn"
+                onclick="nextStep()">
+          Continuer →
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- STEP 4 -->
+
+    <div class="booking-step"
+         id="step4">
+
+      <div class="step-title">
+        Qui doit venir au rendez-vous ?
+      </div>
+
+      <div class="step-subtitle">
+        Ces informations permettent à la clinique de vous contacter.
+      </div>
+
+      <div class="form-field"
+           id="nameField">
+
+        <label>
+          Nom complet
+        </label>
+
+        <input id="patientName"
+               type="text"
+               placeholder="Ex : Jean Pitol">
+
+        <div class="form-error">
+          Veuillez indiquer votre nom.
+        </div>
+
+      </div>
+
+      <div class="form-field"
+           id="phoneField">
+
+        <label>
+          Numéro de téléphone
+        </label>
+
+        <input id="patientPhone"
+               type="tel"
+               placeholder="Ex : 6XX XXX XXX">
+
+        <div class="form-error">
+          Veuillez indiquer un numéro valide.
+        </div>
+
+      </div>
+
+      <div class="booking-note">
+        💳 Acompte de démonstration :
+        <strong>1 000 FCFA</strong>.
+        Le paiement réel devra être connecté au système
+        de paiement de la clinique.
+      </div>
+
+      <div class="step-actions">
+
+        <button class="back-btn"
+                onclick="previousStep()">
+          ← Retour
+        </button>
+
+        <button class="next-btn"
+                onclick="confirmAppointment()">
+          Confirmer ✓
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- CONFIRMATION -->
+
+    <div class="confirmation"
+         id="confirmation">
+
+      <div class="success-circle">
+
+        <svg viewBox="0 0 24 24"
+             fill="none">
+
+          <path d="M5 13L9 17L19 7"
+                stroke="#12312b"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+
+        </svg>
+
+      </div>
+
+      <h3>
+        Rendez-vous enregistré !
+      </h3>
+
+      <p>
+        Votre demande est prête à être envoyée à la clinique.
+      </p>
+
+      <div class="confirm-details">
+
+        <div class="confirm-row">
+          <span>Patient</span>
+          <strong id="confirmName">
+            —
+          </strong>
+        </div>
+
+        <div class="confirm-row">
+          <span>Service</span>
+          <strong id="confirmService">
+            —
+          </strong>
+        </div>
+
+        <div class="confirm-row">
+          <span>Médecin</span>
+          <strong id="confirmDoctor">
+            —
+          </strong>
+        </div>
+
+        <div class="confirm-row">
+          <span>Date</span>
+          <strong id="confirmDate">
+            —
+          </strong>
+        </div>
+
+        <div class="confirm-row">
+          <span>Heure</span>
+          <strong id="confirmTime">
+            —
+          </strong>
+        </div>
+
+      </div>
+
+      <div class="confirm-buttons">
+
+        <button class="confirm-wa"
+                onclick="sendWhatsApp()">
+          💬 Confirmer sur WhatsApp
+        </button>
+
+        <button class="confirm-calendar"
+                onclick="downloadICS()">
+          📅 Ajouter à mon calendrier
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     PATIENT
+========================= -->
+
+<section class="section reveal">
+
+  <div class="section-eyebrow">
+    Expérience patient
+  </div>
+
+  <div class="patient">
+
+    <div class="patient-top">
+
+      <div>
+        <h3>
+          Espace patient
+        </h3>
+
+        <p>
+          Votre prochain rendez-vous au même endroit.
+        </p>
+      </div>
+
+      <div class="patient-avatar"
+           id="patientAvatar">
+        JP
+      </div>
+
+    </div>
+
+    <div class="patient-appointment">
+
+      <small>
+        PROCHAIN RENDEZ-VOUS
+      </small>
+
+      <strong id="patientAppointment">
+        Consultation générale · Jeudi 10h30
+      </strong>
+
+      <span>
+        Dr. Mbarga · Clinique Essimeyong
+      </span>
+
+    </div>
+
+    <div class="patient-buttons">
+
+      <button class="patient-btn"
+              onclick="showToast('📅 Calendrier ouvert')">
+        📅 Calendrier
+      </button>
+
+      <button class="patient-btn"
+              onclick="showToast('📋 Historique disponible dans la version complète')">
+        📋 Historique
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     EQUIPE
+========================= -->
+
+<section class="section reveal">
+
+  <div class="section-eyebrow">
+    L'équipe
+  </div>
+
+  <div class="section-title">
+    Vos soignants
+  </div>
+
+  <div class="team-scroll">
+
+    <div class="team-card">
+      <div class="team-avatar">DM</div>
+      <div class="team-name">Dr. Mbarga</div>
+      <div class="team-role">Médecin généraliste</div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">DE</div>
+      <div class="team-name">Dr. Essomba</div>
+      <div class="team-role">Gynécologue</div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">MN</div>
+      <div class="team-name">Mme Ngo</div>
+      <div class="team-role">Sage-femme</div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">MA</div>
+      <div class="team-name">M. Atangana</div>
+      <div class="team-role">Technicien laboratoire</div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     ASSISTANT
+========================= -->
+
+<section class="section reveal"
+         id="assistant">
+
+  <div class="section-eyebrow">
+    Assistant clinique
+  </div>
+
+  <div class="section-title">
+    Une question ?
+  </div>
+
+  <div class="chat"
+       id="chat">
+
+    <div class="chat-bubble bot">
+      👋 Bonjour ! Je suis l'assistant de la Clinique Essimeyong Santé.
+      Que souhaitez-vous savoir ?
+    </div>
+
+    <div class="chat-bubble bot">
+      Vous pouvez choisir une question ci-dessous ou commencer
+      votre réservation.
+    </div>
+
+    <div class="chat-suggestions">
+
+      <button class="chat-suggestion"
+              onclick="askFAQ(this)">
+        💰 Tarifs
+      </button>
+
+      <button class="chat-suggestion"
+              onclick="askFAQ(this)">
+        👩‍⚕️ Gynécologue
+      </button>
+
+      <button class="chat-suggestion"
+              onclick="askFAQ(this)">
+        🚑 Urgences
+      </button>
+
+      <button class="chat-suggestion"
+              onclick="askFAQ(this)">
+        📅 Rendez-vous
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     TARIFS
+========================= -->
+
+<section class="section reveal">
+
+  <div class="section-eyebrow">
+    Transparence
+  </div>
+
+  <div class="section-title">
+    Tarifs indicatifs
+  </div>
+
+  <div class="prices">
+
+    <div class="price">
+      <span>Consultation générale</span>
+      <strong>5 000 FCFA</strong>
+    </div>
+
+    <div class="price">
+      <span>Gynécologie</span>
+      <strong>8 000 FCFA</strong>
+    </div>
+
+    <div class="price">
+      <span>Échographie</span>
+      <strong>15 000 FCFA</strong>
+    </div>
+
+    <div class="price">
+      <span>Bilan sanguin courant</span>
+      <strong>6 000 FCFA</strong>
+    </div>
+
+    <div class="price">
+      <span>Test paludisme</span>
+      <strong>2 000 FCFA</strong>
+    </div>
+
+    <div class="price">
+      <span>Suivi grossesse</span>
+      <strong>7 000 FCFA</strong>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     DEPISTAGE
+========================= -->
+
+<section class="section reveal">
+
+  <div class="section-eyebrow">
+    Prévention
+  </div>
+
+  <div class="section-title">
+    Faites le point sur votre santé
+  </div>
+
+  <div class="screening">
+
+    <div class="screen-row">
+      <div class="screen-icon">🛡️</div>
+
+      <div>
+        <strong>Dépistage VIH</strong>
+        <span>
+          Test rapide et confidentiel.
+        </span>
+      </div>
+    </div>
+
+    <div class="screen-row">
+      <div class="screen-icon">🩸</div>
+
+      <div>
+        <strong>Groupe sanguin & Rhésus</strong>
+        <span>
+          Résultat lors de la même visite.
+        </span>
+      </div>
+    </div>
+
+    <div class="screen-row">
+      <div class="screen-icon">🧪</div>
+
+      <div>
+        <strong>Bilan de santé</strong>
+        <span>
+          Glycémie, tension, analyses courantes.
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="share-btn"
+          onclick="goToBooking()">
+    📅 Réserver un dépistage
+  </button>
+
+</section>
+
+<!-- =========================
+     CONSEILS
+========================= -->
+
+<section class="section reveal">
+
+  <div class="section-eyebrow">
+    Prévention
+  </div>
+
+  <div class="section-title">
+    Conseils santé
+  </div>
+
+  <div class="tips-grid">
+
+    <div class="tip">
+      <div class="tip-icon">🦟</div>
+      <strong>Paludisme</strong>
+      <span>
+        Dormez sous moustiquaire imprégnée et consultez en cas de fièvre.
+      </span>
+    </div>
+
+    <div class="tip">
+      <div class="tip-icon">💧</div>
+      <strong>Hydratation</strong>
+      <span>
+        Privilégiez une eau potable et hydratez-vous régulièrement.
+      </span>
+    </div>
+
+    <div class="tip">
+      <div class="tip-icon">🤰</div>
+      <strong>Grossesse</strong>
+      <span>
+        Un suivi précoce permet de mieux prévenir les complications.
+      </span>
+    </div>
+
+    <div class="tip">
+      <div class="tip-icon">🧼</div>
+      <strong>Hygiène</strong>
+      <span>
+        Lavez régulièrement vos mains au savon.
+      </span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================
+     INFORMATIONS
+========================= -->
+
+<section class="section reveal">
+
+  <div class="section-eyebrow">
+    Pratique
+  </div>
+
+  <div class="section-title">
+    Nous trouver
+  </div>
+
+  <div class="info">
+
+    <div class="info-row">
+
+      <div class="info-icon">
+        📍
+      </div>
+
+      <div>
+        <strong>Quartier Essimeyong</strong>
+        <span>
+          Route de la gare · Nanga-Eboko
+        </span>
+      </div>
+
+    </div>
+
+    <a class="maps"
+       href="https://www.google.com/maps/search/?api=1&query=Quartier+Essimeyong+Nanga-Eboko+Cameroun"
+       target="_blank"
+       rel="noopener">
+      📍 Lancer l'itinéraire Google Maps
+    </a>
+
+    <div class="info-row">
+
+      <div class="info-icon">
+        🕐
+      </div>
+
+      <div>
+        <strong>Lundi – Samedi · 7h à 19h</strong>
+        <span>
+          Urgences sur appel
+        </span>
+      </div>
+
+    </div>
+
+    <div class="info-row">
+
+      <div class="info-icon">
+        📞
+      </div>
+
+      <div>
+        <strong>+237 6XX XXX XXX</strong>
+        <span>
+          Appel direct ou WhatsApp
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <button class="share-btn"
+          onclick="shareClinic()">
+    📤 Partager la clinique
+  </button>
+
+</section>
+
+<footer>
+
+  <strong>
+    Clinique Essimeyong Santé
+  </strong>
+
+  <p>
+    Démonstration interactive · Site + réservation + assistant
+  </p>
+
+</footer>
+
+</div>
+
+<!-- =========================
+     STICKY
+========================= -->
+
+<div class="sticky"
+     id="sticky">
+
+  <div class="sticky-text">
+    Prendre rendez-vous
+    <span>
+      Quelques créneaux disponibles
+    </span>
+  </div>
+
+  <button onclick="goToBooking()">
+    Réserver
+  </button>
+
+</div>
+
+<!-- =========================
+     WHATSAPP
+========================= -->
+
+<a class="whatsapp"
+   href="#"
+   onclick="openWhatsApp();return false;"
+   aria-label="WhatsApp">
+
+  <svg viewBox="0 0 24 24"
+       fill="#fff">
+
+    <path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.87 11.87L4 20l4.24-1.11A7.93 7.93 0 0 0 12.05 20a7.94 7.94 0 0 0 5.55-13.68zM12.05 18.5a6.57 6.57 0 0 1-3.35-.92l-.24-.14-2.5.66.67-2.44-.16-.25a6.6 6.6 0 1 1 5.58 3.09zm3.6-4.93c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.44.1-.51.64-.62.77-.23.15-.42.05a5.4 5.4 0 0 1-2.7-2.36c-.2-.35.2-.32.58-1.08.06-.13.03-.24-.02-.34s-.44-1.06-.6-1.45c-.16-.38-.32-.33-.44-.34h-.38a.72.72 0 0 0-.52.24 2.2 2.2 0 0 0-.68 1.63c0 .96.7 1.89.8 2.02s1.37 2.1 3.33 2.94a11.2 11.2 0 0 0 1.11.41 2.67 2.67 0 0 0 1.23.08c.37-.06 1.17-.48 1.34-.94s.17-.86.12-.94-.19-.13-.4-.23z"/>
+
+  </svg>
+
+</a>
+
+<!-- =========================
+     TOAST
+========================= -->
+
+<div class="toast"
+     id="toast">
+
+  <div class="toast-icon">
+    ✓
+  </div>
+
+  <span id="toastText">
+    Action effectuée.
+  </span>
+
+</div>
+
+<!-- =========================
+     NOTIFICATION
+========================= -->
+
+<div class="notification"
+     id="notification">
+
+  <div class="notification-icon">
+    🔔
+  </div>
+
+  <div>
+    <strong id="notificationTitle">
+      Rappel de rendez-vous
+    </strong>
+
+    <span id="notificationText">
+      Votre rendez-vous est prévu prochainement.
+    </span>
+  </div>
+
+</div>
+
+<script>
+
+/* =========================================================
+   CONFIGURATION
+========================================================= */
+
+const CLINIC_WHATSAPP_NUMBER = "237600000000";
+
+const CLINIC_PHONE = "+237600000000";
+
+const CLINIC_ADDRESS =
+  "Route de la gare, Quartier Essimeyong, Nanga-Eboko";
+
+/* =========================================================
+   DONNÉES DE DÉMONSTRATION
+========================================================= */
+
+const SERVICES = {
+
+  "Consultation générale":{
+    doctor:"Dr. Mbarga",
+    role:"Médecin généraliste",
+    initials:"DM",
+    days:[1,2,3,4,5,6]
+  },
+
+  "Gynécologie":{
+    doctor:"Dr. Essomba",
+    role:"Gynécologue",
+    initials:"DE",
+    days:[2,5]
+  },
+
+  "Pédiatrie":{
+    doctor:"Dr. Mbarga",
+    role:"Médecin généraliste",
+    initials:"DM",
+    days:[1,3,4,6]
+  },
+
+  "Laboratoire":{
+    doctor:"M. Atangana",
+    role:"Technicien laboratoire",
+    initials:"MA",
+    days:[1,2,3,4,5,6]
+  }
+
+};
+
+const DAY_NAMES =
+  ["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"];
+
+let currentStep = 1;
+
+let selectedService =
+  "Consultation générale";
+
+let selectedDoctor =
+  SERVICES[selectedService].doctor;
+
+let selectedDay = null;
+
+let selectedTime = "10h30";
+
+let appointmentDate = null;
+
+/* =========================================================
+   SPLASH
+========================================================= */
+
+window.addEventListener("load",()=>{
+
+  setTimeout(()=>{
+
+    document
+      .getElementById("splash")
+      .classList.add("hide");
+
+  },1600);
+
+});
+
+/* =========================================================
+   SERVICES
+========================================================= */
+
+document.querySelectorAll(".service")
+.forEach(button=>{
+
+  button.addEventListener("click",()=>{
+
+    document
+      .querySelectorAll(".service")
+      .forEach(item=>
+        item.classList.remove("active")
+      );
+
+    button.classList.add("active");
+
+    selectedService =
+      button.dataset.service;
+
+    selectedDoctor =
+      SERVICES[selectedService].doctor;
+
+    updateDoctor();
+
+  });
+
+});
+
+/* =========================================================
+   DOCTOR
+========================================================= */
+
+function updateDoctor(){
+
+  const data =
+    SERVICES[selectedService];
+
+  document
+    .getElementById("doctorName")
+    .textContent =
+    data.doctor;
+
+  document
+    .getElementById("doctorRole")
+    .textContent =
+    data.role;
+
+  document
+    .getElementById("doctorAvatar")
+    .textContent =
+    data.initials;
+
+  buildDays(data.days);
+
+}
+
+/* =========================================================
+   JOURS
+========================================================= */
+
+function buildDays(allowedDays){
+
+  const container =
+    document.getElementById("dayScroll");
+
+  container.innerHTML = "";
+
+  const today =
+    new Date();
+
+  let added = 0;
+
+  let offset = 0;
+
+  while(added < 6 && offset < 30){
+
+    const date =
+      new Date(today);
+
+    date.setDate(
+      today.getDate()+offset
+    );
+
+    offset++;
+
+    if(
+      !allowedDays.includes(
+        date.getDay()
+      )
+    ){
+      continue;
+    }
+
+    const button =
+      document.createElement("button");
+
+    button.className = "day";
+
+    const iso =
+      date.toISOString()
+      .slice(0,10);
+
+    button.dataset.iso = iso;
+
+    button.innerHTML = `
+      <small>
+        ${DAY_NAMES[date.getDay()]}
+      </small>
+      <strong>
+        ${date.getDate()}
+      </strong>
+    `;
+
+    button.addEventListener("click",()=>{
+
+      document
+        .querySelectorAll(".day")
+        .forEach(item=>
+          item.classList.remove("active")
+        );
+
+      button.classList.add("active");
+
+      selectedDay =
+        button.dataset.iso;
+
+      appointmentDate =
+        new Date(
+          selectedDay+"T00:00:00"
+        );
+
+      document
+        .getElementById("selectedDayText")
+        .textContent =
+        `${DAY_NAMES[date.getDay()]} ${date.getDate()}`;
+
+    });
+
+    container.appendChild(button);
+
+    if(!selectedDay){
+
+      button.classList.add("active");
+
+      selectedDay = iso;
+
+      appointmentDate =
+        new Date(
+          iso+"T00:00:00"
+        );
+
+      document
+        .getElementById("selectedDayText")
+        .textContent =
+        `${DAY_NAMES[date.getDay()]} ${date.getDate()}`;
+
+    }
+
+    added++;
+
+  }
+
+}
+
+/* =========================================================
+   HORAIRES
+========================================================= */
+
+document
+.querySelectorAll(".time:not(.taken)")
+.forEach(button=>{
+
+  button.addEventListener("click",()=>{
+
+    document
+      .querySelectorAll(".time")
+      .forEach(item=>
+        item.classList.remove("active")
+      );
+
+    button.classList.add("active");
+
+    selectedTime =
+      button.textContent.trim();
+
+    document
+      .getElementById("selectedTimeText")
+      .textContent =
+      selectedTime;
+
+  });
+
+});
+
+/* =========================================================
+   ÉTAPES
+========================================================= */
+
+function updateStep(){
+
+  document
+    .querySelectorAll(".booking-step")
+    .forEach(step=>
+      step.classList.remove("active")
+    );
+
+  document
+    .getElementById("step"+currentStep)
+    .classList.add("active");
+
+  const labels = [
+    "Service",
+    "Jour",
+    "Heure",
+    "Coordonnées"
+  ];
+
+  document
+    .getElementById("bookingStepLabel")
+    .textContent =
+    `Étape ${currentStep} · ${labels[currentStep-1]}`;
+
+  document
+    .getElementById("bookingCounter")
+    .textContent =
+    `${currentStep} / 4`;
+
+  document
+    .getElementById("progressBar")
+    .style.width =
+    `${currentStep*25}%`;
+
+}
+
+function nextStep(){
+
+  if(currentStep===1){
+
+    updateDoctor();
+
+  }
+
+  if(currentStep < 4){
+
+    currentStep++;
+
+    updateStep();
+
+  }
+
+}
+
+function previousStep(){
+
+  if(currentStep > 1){
+
+    currentStep--;
+
+    updateStep();
+
+  }
+
+}
+
+/* =========================================================
+   VALIDATION + CONFIRMATION
+========================================================= */
+
+function confirmAppointment(){
+
+  const name =
+    document
+      .getElementById("patientName")
+      .value
+      .trim();
+
+  const phone =
+    document
+      .getElementById("patientPhone")
+      .value
+      .trim();
+
+  let valid = true;
+
+  if(name.length < 2){
+
+    document
+      .getElementById("nameField")
+      .classList.add("error");
+
+    valid=false;
+
+  }else{
+
+    document
+      .getElementById("nameField")
+      .classList.remove("error");
+
+  }
+
+  const digits =
+    phone.replace(/\D/g,"");
+
+  if(digits.length < 8){
+
+    document
+      .getElementById("phoneField")
+      .classList.add("error");
+
+    valid=false;
+
+  }else{
+
+    document
+      .getElementById("phoneField")
+      .classList.remove("error");
+
+  }
+
+  if(!valid){
+
+    showToast(
+      "⚠️ Vérifiez vos informations."
+    );
+
+    return;
+
+  }
+
+  const dateText =
+    appointmentDate
+    ? appointmentDate.toLocaleDateString(
+        "fr-FR",
+        {
+          weekday:"long",
+          day:"numeric",
+          month:"long"
+        }
+      )
+    : "Date à confirmer";
+
+  document
+    .getElementById("confirmName")
+    .textContent =
+    name;
+
+  document
+    .getElementById("confirmService")
+    .textContent =
+    selectedService;
+
+  document
+    .getElementById("confirmDoctor")
+    .textContent =
+    selectedDoctor;
+
+  document
+    .getElementById("confirmDate")
+    .textContent =
+    dateText;
+
+  document
+    .getElementById("confirmTime")
+    .textContent =
+    selectedTime;
+
+  document
+    .getElementById("patientAvatar")
+    .textContent =
+    name
+      .split(" ")
+      .map(x=>x[0])
+      .join("")
+      .slice(0,2)
+      .toUpperCase();
+
+  document
+    .getElementById("patientAppointment")
+    .textContent =
+    `${selectedService} · ${dateText} · ${selectedTime}`;
+
+  document
+    .querySelector(".booking-card")
+    .scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
+
+  document
+    .querySelectorAll(".booking-step")
+    .forEach(step=>
+      step.classList.remove("active")
+    );
+
+  document
+    .getElementById("confirmation")
+    .classList.add("show");
+
+  showToast(
+    "✓ Rendez-vous préparé avec succès."
+  );
+
+  setTimeout(()=>{
+
+    showNotification(
+      "Rendez-vous prêt",
+      `${dateText} à ${selectedTime} · ${selectedDoctor}`
+    );
+
+  },900);
+
+}
+
+/* =========================================================
+   WHATSAPP
+========================================================= */
+
+function buildWhatsAppMessage(){
+
+  const name =
+    document
+      .getElementById("patientName")
+      .value
+      .trim();
+
+  const phone =
+    document
+      .getElementById("patientPhone")
+      .value
+      .trim();
+
+  const dateText =
+    appointmentDate
+    ? appointmentDate.toLocaleDateString(
+        "fr-FR",
+        {
+          weekday:"long",
+          day:"numeric",
+          month:"long"
+        }
+      )
+    : "à confirmer";
+
+  return `
+Bonjour, je souhaite prendre rendez-vous à la Clinique Essimeyong Santé.
+
+👤 Nom : ${name}
+📞 Téléphone : ${phone}
+
+🩺 Service : ${selectedService}
+👨‍⚕️ Médecin : ${selectedDoctor}
+
+📅 Jour : ${dateText}
+🕐 Heure : ${selectedTime}
+
+Merci de confirmer la disponibilité de ce créneau.
+`.trim();
+
+}
+
+function sendWhatsApp(){
+
+  const message =
+    buildWhatsAppMessage();
+
+  const url =
+    `https://wa.me/${CLINIC_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  showToast(
+    "💬 Ouverture de WhatsApp..."
+  );
+
+  setTimeout(()=>{
+
+    window.open(
+      url,
+      "_blank"
+    );
+
+  },500);
+
+}
+
+function openWhatsApp(){
+
+  const message =
+    "Bonjour, je souhaite avoir des informations sur la Clinique Essimeyong Santé.";
+
+  const url =
+    `https://wa.me/${CLINIC_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  window.open(
+    url,
+    "_blank"
+  );
+
+}
+
+/* =========================================================
+   CALENDRIER ICS
+========================================================= */
+
+function downloadICS(){
+
+  if(!appointmentDate){
+
+    showToast(
+      "⚠️ Sélectionnez une date."
+    );
+
+    return;
+
+  }
+
+  const match =
+    selectedTime.match(
+      /(\d{1,2})h(\d{2})/
+    );
+
+  const hour =
+    match
+      ? parseInt(match[1])
+      : 10;
+
+  const minute =
+    match
+      ? parseInt(match[2])
+      : 30;
+
+  const start =
+    new Date(appointmentDate);
+
+  start.setHours(
+    hour,
+    minute,
+    0,
+    0
+  );
+
+  const end =
+    new Date(
+      start.getTime()+30*60000
+    );
+
+  const formatICS =
+    date=>date
+      .toISOString()
+      .replace(/[-:]/g,"")
+      .split(".")[0]+"Z";
+
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Clinique Essimeyong//RDV//FR",
+    "BEGIN:VEVENT",
+    `UID:${Date.now()}@clinique-essimeyong`,
+    `DTSTAMP:${formatICS(new Date())}`,
+    `DTSTART:${formatICS(start)}`,
+    `DTEND:${formatICS(end)}`,
+    `SUMMARY:RDV - ${selectedService} - Clinique Essimeyong`,
+    `LOCATION:${CLINIC_ADDRESS}`,
+    `DESCRIPTION:Rendez-vous médical à la Clinique Essimeyong Santé.`,
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+
+  const blob =
+    new Blob(
+      [ics],
+      {type:"text/calendar"}
+    );
+
+  const url =
+    URL.createObjectURL(blob);
+
+  const a =
+    document.createElement("a");
+
+  a.href=url;
+
+  a.download=
+    "rendez-vous-clinique-essimeyong.ics";
+
+  document.body.appendChild(a);
+
+  a.click();
+
+  a.remove();
+
+  URL.revokeObjectURL(url);
+
+  showToast(
+    "📅 Rendez-vous ajouté au calendrier."
+  );
+
+}
+
+/* =========================================================
+   FAQ
+========================================================= */
+
+const FAQ = {
+
+  "💰 Tarifs":
+    "La consultation générale est proposée à 5 000 FCFA dans cette maquette. Les tarifs réels devront être confirmés par la clinique.",
+
+  "👩‍⚕️ Gynécologue":
+    "Oui. Dans cette démonstration, le Dr. Essomba reçoit le mardi et le vendredi sur rendez-vous.",
+
+  "🚑 Urgences":
+    "Pour une urgence médicale, appelez directement la clinique plutôt que d'utiliser la réservation en ligne.",
+
+  "📅 Rendez-vous":
+    "Vous pouvez réserver votre service, choisir un jour et un horaire, puis envoyer automatiquement votre demande par WhatsApp."
+
+};
+
+function askFAQ(button){
+
+  const question =
+    button.textContent.trim();
+
+  const chat =
+    document.getElementById("chat");
+
+  const suggestions =
+    chat.querySelector(
+      ".chat-suggestions"
+    );
+
+  const user =
+    document.createElement("div");
+
+  user.className =
+    "chat-bubble user";
+
+  user.textContent =
+    question;
+
+  chat.insertBefore(
+    user,
+    suggestions
+  );
+
+  const bot =
+    document.createElement("div");
+
+  bot.className =
+    "chat-bubble bot";
+
+  bot.textContent =
+    "Je prépare une réponse...";
+
+  chat.insertBefore(
+    bot,
+    suggestions
+  );
+
+  setTimeout(()=>{
+
+    bot.textContent =
+      FAQ[question] ||
+      "Un membre de l'équipe pourra vous répondre.";
+
+  },500);
+
+}
+
+/* =========================================================
+   PARTAGE
+========================================================= */
+
+async function shareClinic(){
+
+  const shareData = {
+
+    title:
+      "Clinique Essimeyong Santé",
+
+    text:
+      "Découvrez la Clinique Essimeyong Santé à Nanga-Eboko et prenez rendez-vous en ligne.",
+
+    url:
+      window.location.href
+
+  };
+
+  if(
+    navigator.share &&
+    (!navigator.canShare ||
+     navigator.canShare(shareData))
+  ){
+
+    try{
+
+      await navigator.share(
+        shareData
+      );
+
+      showToast(
+        "📤 Page partagée."
+      );
+
+      return;
+
+    }catch(error){
+
+      if(error.name==="AbortError"){
+        return;
+      }
+
+    }
+
+  }
+
+  const text =
+    `${shareData.text} ${shareData.url}`;
+
+  try{
+
+    await navigator.clipboard.writeText(
+      text
+    );
+
+    showToast(
+      "🔗 Lien copié. Vous pouvez le partager."
+    );
+
+  }catch(error){
+
+    showToast(
+      "📤 Utilisez le bouton de partage de votre navigateur."
+    );
+
+  }
+
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer;
+
+function showToast(message){
+
+  const toast =
+    document.getElementById("toast");
+
+  document
+    .getElementById("toastText")
+    .textContent =
+    message;
+
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer =
+    setTimeout(()=>{
+
+      toast.classList.remove("show");
+
+    },3000);
+
+}
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+function showNotification(
+  title,
+  text
+){
+
+  document
+    .getElementById("notificationTitle")
+    .textContent =
+    title;
+
+  document
+    .getElementById("notificationText")
+    .textContent =
+    text;
+
+  const notification =
+    document.getElementById(
+      "notification"
+    );
+
+  notification.classList.add(
+    "show"
+  );
+
+  setTimeout(()=>{
+
+    notification.classList.remove(
+      "show"
+    );
+
+  },5000);
+
+}
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function goToBooking(){
+
+  document
+    .getElementById("booking")
+    .scrollIntoView({
+      behavior:"smooth"
+    });
+
+}
+
+function goToSection(id){
+
+  document
+    .getElementById(id)
+    .scrollIntoView({
+      behavior:"smooth"
+    });
+
+}
+
+/* =========================================================
+   ANIMATIONS AU SCROLL
+   IntersectionObserver est largement supporté
+   par les navigateurs modernes.
+========================================================= */
+
+const revealObserver =
+  new IntersectionObserver(
+    entries=>{
+
+      entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+          entry.target
+            .classList
+            .add("visible");
+
+          revealObserver.unobserve(
+            entry.target
+          );
+
+        }
+
+      });
+
+    },
+    {
+      threshold:.12
+    }
+  );
+
+document
+  .querySelectorAll(".reveal")
+  .forEach(element=>
+    revealObserver.observe(element)
+  );
+
+/* =========================================================
+   STICKY BAR
+========================================================= */
+
+const bookingSection =
+  document.getElementById(
+    "booking"
+  );
+
+const sticky =
+  document.getElementById(
+    "sticky"
+  );
+
+const stickyObserver =
+  new IntersectionObserver(
+    entries=>{
+
+      entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+          sticky.classList.remove(
+            "show"
+          );
+
+        }else{
+
+          sticky.classList.add(
+            "show"
+          );
+
+        }
+
+      });
+
+    },
+    {
+      threshold:.1
+    }
+  );
+
+stickyObserver.observe(
+  bookingSection
+);
+
+/* =========================================================
+   INITIALISATION
+========================================================= */
+
+updateDoctor();
+
+</script>
+
+</body>
+</html>
